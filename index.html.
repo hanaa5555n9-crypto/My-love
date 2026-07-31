@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة خاصة لك 💖</title>
+    <style>
+        body {
+            background-color: #ffe6e6;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            color: #d63384;
+            padding: 20px;
+            direction: rtl;
+        }
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .gift-box {
+            font-size: 5rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+        .gift-box:hover { transform: scale(1.2); }
+        .hidden-content { display: none; margin-top: 20px; }
+        img { width: 100%; max-width: 350px; border-radius: 15px; margin-top: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { font-size: 1.8rem; color: #d63384; }
+        p { font-size: 1.2rem; line-height: 1.6; color: #333; }
+        .btn-next {
+            background-color: #d63384; color: white; border: none; padding: 10px 20px;
+            border-radius: 20px; font-size: 1rem; cursor: pointer; margin-top: 20px;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- الأغنية في الخلفية مخفية وتعمل وتستمر -->
+    <audio id="bg-music" loop>
+        <source src="https://ccma.cat" type="audio/mpeg">
+    </audio>
+
+    <!-- الهدية الأولى: تفعيل الموسيقى -->
+    <div id="step1">
+        <h1>اضغط على الهدية الأولى لرؤية المفاجأة 🎁</h1>
+        <div class="gift-box" onclick="startSurprise()">🎁</div>
+    </div>
+
+    <!-- الهدية الثانية: صورة الكابلز والكلام -->
+    <div id="step2" class="hidden-content">
+        <h1>أنا ومحبوبي يوماً ما ✨</h1>
+        <img src="https://unsplash.com" alt="Couples">
+        <br>
+        <button class="btn-next" onclick="showNextStep()">افتح الهدية التالية 🎁</button>
+    </div>
+
+    <!-- الهدية الثالثة: رسالة الحب الطويلة -->
+    <div id="step3" class="hidden-content">
+        <h1 style="font-size: 3rem;">💖✨💖</h1>
+        <p>كل يوم معك هو هدية من السماء. أردت فقط أن أخبرك كم أنا محظوظ بوجودك في حياتي، وأتمنى أن نبقى معاً دائماً وأبداً. ع الهادي يا أم الذوق العالي 🌹</p>
+    </div>
+</div>
+
+<script>
+    function startSurprise() {
+        // تشغيل الأغنية فور الضغط على الهدية الأولى
+        var audio = document.getElementById('bg-music');
+        audio.play().catch(function(error) { console.log("البدء تفاعلي"); });
+        
+        // الانتقال للهدية الثانية (الصورة)
+        document.getElementById('step1').style.display = 'none';
+        document.getElementById('step2').style.display = 'block';
+    }
+
+    function showNextStep() {
+        // الانتقال للهدية الثالثة (الرسالة الطويلة) والأغنية تستمر
+        document.getElementById('step2').style.display = 'none';
+        document.getElementById('step3').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
